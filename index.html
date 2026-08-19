@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmood Ahmed — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0908;
+    --ink-raised: #151311;
+    --ink-line: #26221C;
+    --paper: #F0EAE0;
+    --paper-dim: #8B8578;
+    --amber: #FFB000;
+    --amber-dim: #8A5A2B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.6;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,9,8,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px;
+  }
+  .brand-mark { display: flex; align-items: center; gap: 10px; }
+  .brand-mark svg { width: 26px; height: 18px; flex-shrink: 0; }
+  .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+  nav ul { list-style: none; display: flex; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+  nav ul a { color: var(--paper-dim); }
+  nav ul a:hover { color: var(--amber); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; border-bottom: 1px solid var(--ink-line); }
+  .hero .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; color: var(--amber);
+    display: block; margin-bottom: 20px;
+  }
+  .hero .eyebrow::before { content: "guest@mehmood:~$ "; color: var(--paper-dim); }
+  .hero h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+    max-width: 15ch;
+  }
+  .hero p.lede {
+    font-size: 19px; color: var(--paper-dim);
+    max-width: 52ch; margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+  .btn {
+    display: inline-block; padding: 10px 18px;
+    border: 1px solid var(--amber); color: var(--amber);
+    border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  }
+  .btn:hover { background: var(--amber); color: var(--ink); text-decoration: none; }
+
+  .trace { margin-top: 56px; width: 100%; height: 64px; }
+  .trace path {
+    stroke: var(--amber); stroke-width: 1.5; fill: none;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 500; stroke-dashoffset: 500;
+    animation: draw 1.8s ease-out 0.3s forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trace path { animation: none; stroke-dashoffset: 0; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* Section shell */
+  section.log { padding: 64px 0; border-bottom: 1px solid var(--ink-line); }
+  section.log:last-of-type { border-bottom: none; }
+  .prompt-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    color: var(--paper-dim); margin-bottom: 32px;
+  }
+  .prompt-label .p { color: var(--amber); }
+
+  /* Project card */
+  .project {
+    background: var(--ink-raised);
+    border: 1px solid var(--ink-line);
+    border-radius: 3px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .project h3 {
+    font-family: 'IBM Plex Mono', monospace; font-size: 19px; font-weight: 600;
+    margin-bottom: 6px; color: var(--paper);
+  }
+  .project .tagline { color: var(--amber); font-family: 'IBM Plex Mono', monospace; font-size: 13px; margin-bottom: 18px; }
+  .project p { color: var(--paper-dim); font-size: 16px; margin-bottom: 18px; max-width: 60ch; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .stack span {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;
+    color: var(--amber-dim); border: 1px solid var(--amber-dim);
+    padding: 3px 9px; border-radius: 2px;
+  }
+  .proof-slot {
+    border: 1px dashed var(--ink-line);
+    border-radius: 3px;
+    padding: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--paper-dim);
+    background: rgba(255,176,0,0.03);
+  }
+  .proof-slot .tag { color: var(--amber); }
+  .project-links { margin-top: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: flex; gap: 20px; }
+
+  /* Writing */
+  .writing-item { padding: 22px 0; border-top: 1px solid var(--ink-line); }
+  .writing-item:first-child { border-top: none; }
+  .writing-item .date { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--paper-dim); margin-bottom: 8px; }
+  .writing-item h3 { font-size: 21px; font-weight: 600; margin-bottom: 8px; }
+  .writing-item p { color: var(--paper-dim); font-size: 16px; max-width: 60ch; }
+  .writing-item a.read { font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: inline-block; margin-top: 10px; }
+
+  /* Other */
+  .other-note {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    color: var(--paper-dim); border-left: 2px solid var(--amber-dim);
+    padding-left: 16px; max-width: 56ch;
+  }
+
+  /* Footer */
+  footer { padding: 48px 0 64px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer .mono { font-size: 12px; color: var(--paper-dim); }
+  footer nav ul { padding: 0; }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .hero { padding: 64px 0 48px; }
+    .project { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand-mark">
+      <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M2 22 L14 22 L18 8 L24 34 L30 4 L36 22 L58 22" stroke="#FFB000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>mehmood.log</span>
+    </div>
+    <ul>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#other">other</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow mono">whoami</span>
+    <h1>Backend developer who reads the logs before asking for help.</h1>
+    <p class="lede">I build APIs, wire them to real databases, and write down what actually broke along the way. Below: shipped work, and the notes I took getting there.</p>
+    <p class="voice-tag mono">clear · direct · practical · honest — no buzzwords</p>
+    <div class="hero-actions">
+      <a class="btn" href="#projects">View projects</a>
+      <a href="#contact" class="mono">Get in touch →</a>
+    </div>
+    <svg class="trace" viewBox="0 0 700 60" aria-hidden="true">
+      <path d="M0 30 L90 30 L110 10 L130 50 L150 30 L620 30 L640 12 L660 48 L680 30 L700 30" />
+    </svg>
+  </div>
+</header>
+
+<section class="log" id="projects">
+  <div class="wrap">
+    <p class="prompt-label"><span class="p">guest@mehmood:~/projects $</span> ls -la</p>
+
+    <div class="project">
+      <h3>Task API</h3>
+      <p class="tagline">ASP.NET Core · repository pattern · PostgreSQL in Docker</p>
+      <p>A CRUD task API built to prove one specific thing: that swapping the storage layer — from an in-memory list, to SQLite, to PostgreSQL running in Docker — never touches the controller. Same routes, same request/response shapes, only the repository implementation underneath changes. Backed by a persistent Docker volume, verified by tearing down and recreating the database container and confirming the data survived.</p>
+      <div class="stack">
+        <span>C#</span><span>ASP.NET Core</span><span>PostgreSQL</span><span>Docker</span><span>Npgsql</span><span>SQLite</span>
+      </div>
+      <div class="proof-slot">
+        <span class="tag">[ screenshot slot ]</span> — swap in a real terminal capture of the persistence proof
+        (<span style="color:var(--paper)">docker stop</span> → <span style="color:var(--paper)">docker rm</span> →
+        recreate → <span style="color:var(--paper)">SELECT * FROM tasks;</span> still returns the row) or the
+        Swagger UI. A real screenshot proves it ran; an illustration would only prove I can generate an illustration.
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/MehmoodAhmed786/TaskAPI" class="mono">Source →</a>
+        <a href="https://taskapi.azurewebsites.net/swagger" class="mono">Live API →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="log" id="writing">
+  <div class="wrap">
+    <p class="prompt-label"><span class="p">guest@mehmood:~/writing $</span> ls -la</p>
+
+    <div class="writing-item">
+      <p class="date mono">Field notes</p>
+      <h3>What "docker compose up" doesn't tell you</h3>
+      <p>A short write-up on debugging an unhealthy Postgres container mid-project — reading healthcheck failures instead of guessing, the difference between <span class="mono">docker stop</span> and <span class="mono">docker rm</span>, and why pinning image tags matters more than it seems until a "latest" pull silently jumps a major version underneath you.</p>
+      <a class="read" href="https://example.com/what-docker-compose-up-doesnt-tell-you" target="_blank">Read the full post →</a>
+    </div>
+
+    <div class="writing-item">
+      <p class="date mono">Field notes</p>
+      <h3>Swap the repository, not the contract</h3>
+      <p>Notes on why the interface came first and the database came second — and what breaks when you skip that order. Covers the actual bug this taught me: a controller quietly bypassing its own abstraction, and what it looked like to fix that before Postgres could be a clean, one-file swap.</p>
+      <a class="read" href="#">Read the full post →</a>
+    </div>
+  </div>
+</section>
+
+<section class="log" id="other">
+  <div class="wrap">
+    <p class="prompt-label"><span class="p">guest@mehmood:~/other $</span> ls -la</p>
+    <p class="other-note">Reserved for work that doesn't fit neatly under code or writing — design experiments, small tools, contributions to other projects. Swap this note out once there's something real to show; an empty section with a placeholder is more honest than padding it with filler.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="mono">mehmood.ahmed.ujjan@gmail.com</span>
+    <nav><ul>
+      <li><a href="https://github.com/MehmoodAhmed786" class="mono">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mehmood-ahmed-57a319255/" class="mono">LinkedIn</a></li>
+    </ul></nav>
+  </div>
+</footer>
+
+</body>
+</html>
