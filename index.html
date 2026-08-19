@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mehmood Ahmed — Field Notes</title>
+<title>Mehmood Ahmed — Software & Automation</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --ink: #0A0908;
@@ -17,50 +19,127 @@
     --amber: #FFB000;
     --amber-dim: #8A5A2B;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background: var(--ink);
     color: var(--paper);
     font-family: 'Source Serif 4', Georgia, serif;
     line-height: 1.6;
   }
-  .mono { font-family: 'IBM Plex Mono', monospace; }
-  a { color: var(--amber); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible {
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  a {
+    color: var(--amber);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
     outline: 2px solid var(--amber);
     outline-offset: 3px;
   }
 
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
 
-  /* Nav */
+  /* =========================
+     NAV
+  ========================= */
+
   nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(10,9,8,0.92);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(10, 9, 8, 0.92);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--ink-line);
   }
-  nav .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 14px; padding-bottom: 14px;
-  }
-  .brand-mark { display: flex; align-items: center; gap: 10px; }
-  .brand-mark svg { width: 26px; height: 18px; flex-shrink: 0; }
-  .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
-  nav ul { list-style: none; display: flex; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
-  nav ul a { color: var(--paper-dim); }
-  nav ul a:hover { color: var(--amber); text-decoration: none; }
 
-  /* Hero */
-  .hero { padding: 96px 0 72px; border-bottom: 1px solid var(--ink-line); }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark svg {
+    width: 26px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+
+  nav ul a {
+    color: var(--paper-dim);
+  }
+
+  nav ul a:hover {
+    color: var(--amber);
+    text-decoration: none;
+  }
+
+  /* =========================
+     HERO
+  ========================= */
+
+  .hero {
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
   .hero .eyebrow {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px; color: var(--amber);
-    display: block; margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 20px;
   }
-  .hero .eyebrow::before { content: "guest@mehmood:~$ "; color: var(--paper-dim); }
+
+  .hero .eyebrow::before {
+    content: "guest@mehmood:~$ ";
+    color: var(--paper-dim);
+  }
+
   .hero h1 {
     font-family: 'IBM Plex Mono', monospace;
     font-weight: 600;
@@ -68,42 +147,101 @@
     line-height: 1.15;
     letter-spacing: -0.01em;
     margin-bottom: 22px;
-    max-width: 15ch;
+    max-width: 17ch;
   }
-  .hero p.lede {
-    font-size: 19px; color: var(--paper-dim);
-    max-width: 52ch; margin-bottom: 36px;
-  }
-  .hero-actions { display: flex; gap: 16px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
-  .btn {
-    display: inline-block; padding: 10px 18px;
-    border: 1px solid var(--amber); color: var(--amber);
-    border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px;
-  }
-  .btn:hover { background: var(--amber); color: var(--ink); text-decoration: none; }
 
-  .trace { margin-top: 56px; width: 100%; height: 64px; }
+  .hero p.lede {
+    font-size: 19px;
+    color: var(--paper-dim);
+    max-width: 54ch;
+    margin-bottom: 20px;
+  }
+
+  .voice-tag {
+    color: var(--paper-dim);
+    font-size: 12px;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+
+  .btn:hover {
+    background: var(--amber);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .trace {
+    margin-top: 56px;
+    width: 100%;
+    height: 64px;
+  }
+
   .trace path {
-    stroke: var(--amber); stroke-width: 1.5; fill: none;
-    stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 500; stroke-dashoffset: 500;
+    stroke: var(--amber);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
     animation: draw 1.8s ease-out 0.3s forwards;
   }
+
   @media (prefers-reduced-motion: reduce) {
-    .trace path { animation: none; stroke-dashoffset: 0; }
+    .trace path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
   }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
 
-  /* Section shell */
-  section.log { padding: 64px 0; border-bottom: 1px solid var(--ink-line); }
-  section.log:last-of-type { border-bottom: none; }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* =========================
+     SECTIONS
+  ========================= */
+
+  section.log {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
   .prompt-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
-    color: var(--paper-dim); margin-bottom: 32px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--paper-dim);
+    margin-bottom: 32px;
   }
-  .prompt-label .p { color: var(--amber); }
 
-  /* Project card */
+  .prompt-label .p {
+    color: var(--amber);
+  }
+
+  /* =========================
+     PROJECTS
+  ========================= */
+
   .project {
     background: var(--ink-raised);
     border: 1px solid var(--ink-line);
@@ -111,18 +249,56 @@
     padding: 32px;
     margin-bottom: 24px;
   }
+
+  .project.featured {
+    border-color: var(--amber-dim);
+  }
+
+  .project-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+
   .project h3 {
-    font-family: 'IBM Plex Mono', monospace; font-size: 19px; font-weight: 600;
-    margin-bottom: 6px; color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--paper);
   }
-  .project .tagline { color: var(--amber); font-family: 'IBM Plex Mono', monospace; font-size: 13px; margin-bottom: 18px; }
-  .project p { color: var(--paper-dim); font-size: 16px; margin-bottom: 18px; max-width: 60ch; }
-  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+
+  .project .tagline {
+    color: var(--amber);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .project p {
+    color: var(--paper-dim);
+    font-size: 16px;
+    margin-bottom: 18px;
+    max-width: 60ch;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
   .stack span {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;
-    color: var(--amber-dim); border: 1px solid var(--amber-dim);
-    padding: 3px 9px; border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--amber-dim);
+    border: 1px solid var(--amber-dim);
+    padding: 3px 9px;
+    border-radius: 2px;
   }
+
   .proof-slot {
     border: 1px dashed var(--ink-line);
     border-radius: 3px;
@@ -132,130 +308,836 @@
     color: var(--paper-dim);
     background: rgba(255,176,0,0.03);
   }
-  .proof-slot .tag { color: var(--amber); }
-  .project-links { margin-top: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: flex; gap: 20px; }
 
-  /* Writing */
-  .writing-item { padding: 22px 0; border-top: 1px solid var(--ink-line); }
-  .writing-item:first-child { border-top: none; }
-  .writing-item .date { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--paper-dim); margin-bottom: 8px; }
-  .writing-item h3 { font-size: 21px; font-weight: 600; margin-bottom: 8px; }
-  .writing-item p { color: var(--paper-dim); font-size: 16px; max-width: 60ch; }
-  .writing-item a.read { font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: inline-block; margin-top: 10px; }
-
-  /* Other */
-  .other-note {
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
-    color: var(--paper-dim); border-left: 2px solid var(--amber-dim);
-    padding-left: 16px; max-width: 56ch;
+  .proof-slot .tag {
+    color: var(--amber);
   }
 
-  /* Footer */
-  footer { padding: 48px 0 64px; }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  footer .mono { font-size: 12px; color: var(--paper-dim); }
-  footer nav ul { padding: 0; }
+  .project-links {
+    margin-top: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* =========================
+     APPROACH
+  ========================= */
+
+  .approach-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--ink-line);
+    border: 1px solid var(--ink-line);
+  }
+
+  .approach-item {
+    background: var(--ink-raised);
+    padding: 22px;
+  }
+
+  .approach-item .number {
+    color: var(--amber);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .approach-item h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .approach-item p {
+    color: var(--paper-dim);
+    font-size: 15px;
+  }
+
+  /* =========================
+     SERVICES
+  ========================= */
+
+  .service {
+    padding: 22px 0;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .service:first-child {
+    border-top: none;
+  }
+
+  .service h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+
+  .service p {
+    color: var(--paper-dim);
+    font-size: 16px;
+    max-width: 58ch;
+  }
+
+  /* =========================
+     WRITING
+  ========================= */
+
+  .writing-item {
+    padding: 22px 0;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .writing-item:first-child {
+    border-top: none;
+  }
+
+  .writing-item .date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--paper-dim);
+    margin-bottom: 8px;
+  }
+
+  .writing-item h3 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .writing-item p {
+    color: var(--paper-dim);
+    font-size: 16px;
+    max-width: 60ch;
+  }
+
+  .writing-item a.read {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  /* =========================
+     ABOUT
+  ========================= */
+
+  .about-copy {
+    color: var(--paper-dim);
+    font-size: 17px;
+    max-width: 62ch;
+    margin-bottom: 24px;
+  }
+
+  .other-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--paper-dim);
+    border-left: 2px solid var(--amber-dim);
+    padding-left: 16px;
+    max-width: 56ch;
+  }
+
+  /* =========================
+     CONTACT
+  ========================= */
+
+  .contact-box {
+    border: 1px solid var(--ink-line);
+    background: var(--ink-raised);
+    padding: 32px;
+  }
+
+  .contact-box h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .contact-box p {
+    color: var(--paper-dim);
+    margin-bottom: 24px;
+    max-width: 50ch;
+  }
+
+  /* =========================
+     FOOTER
+  ========================= */
+
+  footer {
+    padding: 48px 0 64px;
+  }
+
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .mono {
+    font-size: 12px;
+    color: var(--paper-dim);
+  }
+
+  footer nav {
+    position: static;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+  }
+
+  footer nav ul {
+    padding: 0;
+  }
 
   @media (max-width: 600px) {
-    nav ul { display: none; }
-    .hero { padding: 64px 0 48px; }
-    .project { padding: 22px; }
+    nav ul {
+      display: none;
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .project {
+      padding: 22px;
+    }
   }
 </style>
 </head>
+
 <body>
+
+<!-- =========================
+     NAV
+========================= -->
 
 <nav>
   <div class="wrap">
+
     <div class="brand-mark">
-      <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M2 22 L14 22 L18 8 L24 34 L30 4 L36 22 L58 22" stroke="#FFB000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 60 40" aria-hidden="true">
+        <path
+          d="M2 22 L14 22 L18 8 L24 34 L30 4 L36 22 L58 22"
+          stroke="#FFB000"
+          stroke-width="2.5"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
       <span>mehmood.log</span>
     </div>
+
     <ul>
-      <li><a href="#projects">projects</a></li>
+      <li><a href="#work">work</a></li>
+      <li><a href="#approach">approach</a></li>
       <li><a href="#writing">writing</a></li>
-      <li><a href="#other">other</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
+
   </div>
 </nav>
 
+
+<!-- =========================
+     HERO
+========================= -->
+
 <header class="hero">
+
   <div class="wrap">
+
     <span class="eyebrow mono">whoami</span>
-    <h1>Backend developer who reads the logs before asking for help.</h1>
-    <p class="lede">I build APIs, wire them to real databases, and write down what actually broke along the way. Below: shipped work, and the notes I took getting there.</p>
-    <p class="voice-tag mono">clear · direct · practical · honest — no buzzwords</p>
+
+    <h1>
+      I build automation and AI-powered software that turns repetitive business processes into working systems.
+    </h1>
+
+    <p class="lede">
+      Backend-focused developer building practical software across automation,
+      AI, APIs, databases, and full-stack applications.
+    </p>
+
+    <p class="voice-tag mono">
+      clear · direct · practical · honest — no buzzwords
+    </p>
+
     <div class="hero-actions">
-      <a class="btn" href="#projects">View projects</a>
-      <a href="#contact" class="mono">Get in touch →</a>
+
+      <a class="btn" href="#contact">
+        Discuss a project →
+      </a>
+
+      <a href="#work" class="mono">
+        See the work ↓
+      </a>
+
     </div>
+
     <svg class="trace" viewBox="0 0 700 60" aria-hidden="true">
       <path d="M0 30 L90 30 L110 10 L130 50 L150 30 L620 30 L640 12 L660 48 L680 30 L700 30" />
     </svg>
+
   </div>
+
 </header>
 
-<section class="log" id="projects">
+
+<!-- =========================
+     WORK
+========================= -->
+
+<section class="log" id="work">
+
   <div class="wrap">
-    <p class="prompt-label"><span class="p">guest@mehmood:~/projects $</span> ls -la</p>
+
+    <p class="prompt-label">
+      <span class="p">guest@mehmood:~/work $</span> ls -la
+    </p>
+
+
+    <!-- PROJECT 01 -->
+
+    <div class="project featured">
+
+      <div class="project-number">
+        01 / BUSINESS AUTOMATION
+      </div>
+
+      <h3>
+        Lead Generation Automation
+      </h3>
+
+      <p class="tagline">
+        scraping · data processing · automation · business workflow
+      </p>
+
+      <p>
+        Automation systems designed to turn repetitive lead-generation
+        and data-collection workflows into repeatable software processes.
+        The goal is simple: replace manual research and repetitive browser
+        work with a system that can collect, process, and organize useful data.
+      </p>
+
+      <div class="stack">
+        <span>Python</span>
+        <span>Playwright</span>
+        <span>Selenium</span>
+        <span>BeautifulSoup</span>
+        <span>APIs</span>
+        <span>Automation</span>
+      </div>
+
+      <div class="proof-slot">
+        <span class="tag">[ proof needed ]</span>
+        — add screenshots of the workflow, example output,
+        before/after process, measurable results, and a testimonial
+        if available.
+      </div>
+
+      <div class="project-links">
+        <a href="#contact" class="mono">
+          Discuss a similar system →
+        </a>
+      </div>
+
+    </div>
+
+
+    <!-- PROJECT 02 -->
 
     <div class="project">
-      <h3>Task API</h3>
-      <p class="tagline">ASP.NET Core · repository pattern · PostgreSQL in Docker</p>
-      <p>A CRUD task API built to prove one specific thing: that swapping the storage layer — from an in-memory list, to SQLite, to PostgreSQL running in Docker — never touches the controller. Same routes, same request/response shapes, only the repository implementation underneath changes. Backed by a persistent Docker volume, verified by tearing down and recreating the database container and confirming the data survived.</p>
+
+      <div class="project-number">
+        02 / AI PRODUCT
+      </div>
+
+      <h3>
+        AIRewriter / Content Craft AI
+      </h3>
+
+      <p class="tagline">
+        AI writing platform · SaaS · authentication · billing
+      </p>
+
+      <p>
+        A full-stack AI writing platform built around content rewriting,
+        AI detection, user accounts, persistent data, and a credits-based
+        billing system. Built from the product idea through implementation
+        and deployment.
+      </p>
+
       <div class="stack">
-        <span>C#</span><span>ASP.NET Core</span><span>PostgreSQL</span><span>Docker</span><span>Npgsql</span><span>SQLite</span>
+        <span>React</span>
+        <span>Flask</span>
+        <span>Supabase</span>
+        <span>PostgreSQL</span>
+        <span>AI</span>
+        <span>Authentication</span>
       </div>
+
       <div class="proof-slot">
-        <span class="tag">[ screenshot slot ]</span> — swap in a real terminal capture of the persistence proof
-        (<span style="color:var(--paper)">docker stop</span> → <span style="color:var(--paper)">docker rm</span> →
-        recreate → <span style="color:var(--paper)">SELECT * FROM tasks;</span> still returns the row) or the
-        Swagger UI. A real screenshot proves it ran; an illustration would only prove I can generate an illustration.
+        <span class="tag">[ proof needed ]</span>
+        — add live product URL, screenshots of the product,
+        before/after rewriting examples, dashboard screenshots,
+        and repository link if public.
       </div>
+
       <div class="project-links">
-        <a href="https://github.com/MehmoodAhmed786/TaskAPI" class="mono">Source →</a>
-        <a href="https://taskapi.azurewebsites.net/swagger" class="mono">Live API →</a>
+        <a href="#contact" class="mono">
+          Discuss an AI product →
+        </a>
       </div>
+
     </div>
+
+
+    <!-- PROJECT 03 -->
+
+    <div class="project">
+
+      <div class="project-number">
+        03 / PRODUCT BUILD
+      </div>
+
+      <h3>
+        Alsabir
+      </h3>
+
+      <p class="tagline">
+        web application · authentication · database · streak system
+      </p>
+
+      <p>
+        A prayer-tracking web application built from an idea into a deployed
+        product. Users can track prayers, record missed prayers, build
+        completion streaks, and progress through a simple achievement system.
+      </p>
+
+      <div class="stack">
+        <span>React</span>
+        <span>Supabase</span>
+        <span>PostgreSQL</span>
+        <span>Authentication</span>
+        <span>Vercel</span>
+      </div>
+
+      <div class="proof-slot">
+        <span class="tag">[ proof needed ]</span>
+        — add product screenshots, live URL,
+        authentication flow, streak UI, and repository link.
+      </div>
+
+      <div class="project-links">
+        <a href="#contact" class="mono">
+          Discuss a project →
+        </a>
+      </div>
+
+    </div>
+
+
+    <!-- PROJECT 04 -->
+
+    <div class="project">
+
+      <div class="project-number">
+        04 / BACKEND ENGINEERING
+      </div>
+
+      <h3>
+        Task API
+      </h3>
+
+      <p class="tagline">
+        ASP.NET Core · repository pattern · PostgreSQL · Docker
+      </p>
+
+      <p>
+        A CRUD task API built to prove that the storage layer can change
+        without changing the API contract. The project moved from an
+        in-memory implementation to SQLite and then PostgreSQL running
+        inside Docker, with persistence verified across container recreation.
+      </p>
+
+      <div class="stack">
+        <span>C#</span>
+        <span>ASP.NET Core</span>
+        <span>PostgreSQL</span>
+        <span>Docker</span>
+        <span>Npgsql</span>
+        <span>SQLite</span>
+      </div>
+
+      <div class="proof-slot">
+        <span class="tag">[ persistence proof ]</span>
+        — terminal capture showing the database surviving
+        container removal/recreation or Swagger UI showing the API.
+      </div>
+
+      <div class="project-links">
+        <a
+          href="https://github.com/MehmoodAhmed786/TaskAPI"
+          class="mono"
+          target="_blank"
+          rel="noopener"
+        >
+          Source →
+        </a>
+
+        <a
+          href="https://taskapi.azurewebsites.net/swagger"
+          class="mono"
+          target="_blank"
+          rel="noopener"
+        >
+          Live API →
+        </a>
+      </div>
+
+    </div>
+
   </div>
+
 </section>
+
+
+<!-- =========================
+     APPROACH
+========================= -->
+
+<section class="log" id="approach">
+
+  <div class="wrap">
+
+    <p class="prompt-label">
+      <span class="p">guest@mehmood:~/approach $</span> cat process.txt
+    </p>
+
+    <div class="approach-grid">
+
+      <div class="approach-item">
+        <div class="number">01</div>
+        <h3>Understand the problem</h3>
+        <p>
+          Start with the workflow, bottleneck, or business problem
+          rather than choosing technology first.
+        </p>
+      </div>
+
+      <div class="approach-item">
+        <div class="number">02</div>
+        <h3>Design the system</h3>
+        <p>
+          Break the problem into data, APIs, automation, interfaces,
+          and the pieces that actually need to exist.
+        </p>
+      </div>
+
+      <div class="approach-item">
+        <div class="number">03</div>
+        <h3>Build the smallest useful version</h3>
+        <p>
+          Get the core workflow working before adding unnecessary complexity.
+        </p>
+      </div>
+
+      <div class="approach-item">
+        <div class="number">04</div>
+        <h3>Test what actually happens</h3>
+        <p>
+          Read logs, reproduce failures, verify persistence,
+          and test the system outside the happy path.
+        </p>
+      </div>
+
+      <div class="approach-item">
+        <div class="number">05</div>
+        <h3>Deploy and improve</h3>
+        <p>
+          A working product matters more than a perfect local development setup.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     SERVICES
+========================= -->
+
+<section class="log">
+
+  <div class="wrap">
+
+    <p class="prompt-label">
+      <span class="p">guest@mehmood:~/services $</span> cat what_i_build.txt
+    </p>
+
+
+    <div class="service">
+
+      <h3>
+        Automation
+      </h3>
+
+      <p>
+        Scraping, browser automation, data collection,
+        lead-generation workflows, and repetitive business processes.
+      </p>
+
+    </div>
+
+
+    <div class="service">
+
+      <h3>
+        AI Applications
+      </h3>
+
+      <p>
+        AI-powered tools, writing systems, AI integrations,
+        and product features built around real workflows.
+      </p>
+
+    </div>
+
+
+    <div class="service">
+
+      <h3>
+        Full-Stack Applications
+      </h3>
+
+      <p>
+        APIs, databases, authentication, dashboards,
+        SaaS applications, and complete web products.
+      </p>
+
+    </div>
+
+
+    <div class="service">
+
+      <h3>
+        Backend Systems
+      </h3>
+
+      <p>
+        ASP.NET, Node.js, Python services, PostgreSQL,
+        Dockerized infrastructure, and API integrations.
+      </p>
+
+    </div>
+
+
+    <div style="margin-top: 28px;">
+      <a class="btn" href="#contact">
+        Discuss a project →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     WRITING
+========================= -->
 
 <section class="log" id="writing">
+
   <div class="wrap">
-    <p class="prompt-label"><span class="p">guest@mehmood:~/writing $</span> ls -la</p>
+
+    <p class="prompt-label">
+      <span class="p">guest@mehmood:~/writing $</span> ls -la
+    </p>
+
 
     <div class="writing-item">
-      <p class="date mono">Field notes</p>
-      <h3>What "docker compose up" doesn't tell you</h3>
-      <p>A short write-up on debugging an unhealthy Postgres container mid-project — reading healthcheck failures instead of guessing, the difference between <span class="mono">docker stop</span> and <span class="mono">docker rm</span>, and why pinning image tags matters more than it seems until a "latest" pull silently jumps a major version underneath you.</p>
-      <a class="read" href="https://example.com/what-docker-compose-up-doesnt-tell-you" target="_blank">Read the full post →</a>
+
+      <p class="date mono">
+        Field notes
+      </p>
+
+      <h3>
+        What "docker compose up" doesn't tell you
+      </h3>
+
+      <p>
+        A short write-up on debugging an unhealthy Postgres container
+        mid-project — reading healthcheck failures instead of guessing,
+        the difference between docker stop and docker rm, and why
+        pinning image tags matters.
+      </p>
+
+      <a
+        class="read"
+        href="https://example.com/what-docker-compose-up-doesnt-tell-you"
+        target="_blank"
+        rel="noopener"
+      >
+        Read the full post →
+      </a>
+
     </div>
+
 
     <div class="writing-item">
-      <p class="date mono">Field notes</p>
-      <h3>Swap the repository, not the contract</h3>
-      <p>Notes on why the interface came first and the database came second — and what breaks when you skip that order. Covers the actual bug this taught me: a controller quietly bypassing its own abstraction, and what it looked like to fix that before Postgres could be a clean, one-file swap.</p>
-      <a class="read" href="#">Read the full post →</a>
+
+      <p class="date mono">
+        Field notes
+      </p>
+
+      <h3>
+        Swap the repository, not the contract
+      </h3>
+
+      <p>
+        Notes on why the interface came first and the database came second —
+        and what breaks when you skip that order.
+      </p>
+
+      <a
+        class="read"
+        href="#"
+      >
+        Read the full post →
+      </a>
+
     </div>
+
   </div>
+
 </section>
 
-<section class="log" id="other">
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="log">
+
   <div class="wrap">
-    <p class="prompt-label"><span class="p">guest@mehmood:~/other $</span> ls -la</p>
-    <p class="other-note">Reserved for work that doesn't fit neatly under code or writing — design experiments, small tools, contributions to other projects. Swap this note out once there's something real to show; an empty section with a placeholder is more honest than padding it with filler.</p>
+
+    <p class="prompt-label">
+      <span class="p">guest@mehmood:~/about $</span> cat README.md
+    </p>
+
+    <p class="about-copy">
+      I like building things from zero: understanding the problem,
+      designing the system, writing the code, connecting the database,
+      debugging what breaks, and getting the final product deployed.
+    </p>
+
+    <p class="about-copy">
+      My work sits at the intersection of backend development,
+      automation, AI, and practical business software.
+    </p>
+
+    <p class="other-note">
+      This portfolio is intentionally built around evidence rather than
+      inflated claims. If a result hasn't been measured, it doesn't get
+      invented. If a project isn't finished, it gets labeled as such.
+    </p>
+
   </div>
+
 </section>
 
-<footer id="contact">
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="log" id="contact">
+
   <div class="wrap">
-    <span class="mono">mehmood.ahmed.ujjan@gmail.com</span>
-    <nav><ul>
-      <li><a href="https://github.com/MehmoodAhmed786" class="mono">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/mehmood-ahmed-57a319255/" class="mono">LinkedIn</a></li>
-    </ul></nav>
+
+    <p class="prompt-label">
+      <span class="p">guest@mehmood:~ $</span> ./start-project
+    </p>
+
+    <div class="contact-box">
+
+      <h2>
+        Have something worth automating?
+      </h2>
+
+      <p>
+        Tell me what you're trying to build, automate, or improve.
+        I'll start with the problem before suggesting the technology.
+      </p>
+
+      <a
+        class="btn"
+        href="mailto:mehmood.ahmed.ujjan@gmail.com?subject=Project%20Discussion"
+      >
+        Discuss a project →
+      </a>
+
+    </div>
+
   </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="wrap">
+
+    <span class="mono">
+      mehmood.ahmed.ujjan@gmail.com
+    </span>
+
+    <nav>
+
+      <ul>
+
+        <li>
+          <a
+            href="https://github.com/MehmoodAhmed786"
+            class="mono"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.linkedin.com/in/mehmood-ahmed-57a319255/"
+            class="mono"
+            target="_blank"
+            rel="noopener"
+          >
+            LinkedIn
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+  </div>
+
 </footer>
 
 </body>
